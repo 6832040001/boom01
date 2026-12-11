@@ -270,6 +270,6 @@ const SERIES_DATA = [
   }
 ].map((item) => ({
   ...item,
-  cover: createCoverArt(item.shortLabel, item.subLabel, item.palette, item.symbol),
-  backdrop: createHeroBackdrop(item.palette)
+  cover: `images/${item.id}.jpg`,
+  backdrop: `images/${item.id}.jpg`
 }));
