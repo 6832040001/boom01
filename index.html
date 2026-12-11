@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BB-DOUJIN — เว็บอ่านนิยาย Manhwa &amp; Doujin 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    เว็บอ่านนิยาย Manhwa &amp; Doujin 2026 อ่านฟรี โหลดไว ไม่มีโฆษณาบัง
+  </div>
+
+  <!-- Main Navbar (No Admin Menu) -->
+  <header class="navbar">
+    <div class="navbar-inner container">
+      <div class="navbar-left">
+        <a href="#" class="logo" id="logoBtn">BB-DOUJIN</a>
+        <nav class="nav-links" aria-label="เมนูหลัก">
+          <button type="button" class="nav-link active" data-nav="all">อ่านทั้งหมด</button>
+          <button type="button" class="nav-link" data-nav="Manhwa">มังงะเกาหลี</button>
+          <button type="button" class="nav-link" data-nav="Novel">นิยายแปล</button>
+          <button type="button" class="nav-link" data-nav="Doujin">โดจิน</button>
+          <button type="button" class="nav-link bookmark-nav" data-nav="bookmark" id="bookmarkNavBtn">
+            Bookmark
+            <span class="bookmark-badge" id="bookmarkCount">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="navbar-right">
+        <div class="theme-toggle-wrap" title="สลับโหมดมืด/สว่าง">
+          <span class="theme-label" id="themeLabel">DARK?</span>
+          <button
+            type="button"
+            class="theme-switch"
+            id="themeToggle"
+            role="switch"
+            aria-checked="true"
+            aria-label="สลับโหมดมืดหรือสว่าง"
+          >
+            <span class="theme-knob"></span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="ค้นหาเรื่อง, แนว, นิยาย..."
+            aria-label="ค้นหาเรื่อง แนว นิยาย"
+          />
+          <button type="button" class="search-btn" id="searchClearBtn" aria-label="ค้นหา">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <button type="button" class="nav-link active" data-nav="all">อ่านทั้งหมด</button>
+      <button type="button" class="nav-link" data-nav="Manhwa">มังงะเกาหลี</button>
+      <button type="button" class="nav-link" data-nav="Novel">นิยายแปล</button>
+      <button type="button" class="nav-link" data-nav="Doujin">โดจิน</button>
+      <button type="button" class="nav-link bookmark-nav" data-nav="bookmark">
+        Bookmark <span class="bookmark-badge mobile-bm-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Carousel Section -->
+  <section class="hero-section" id="heroSection">
+    <div class="hero-backdrop" id="heroBackdrop"></div>
+    <div class="hero-overlay"></div>
+
+    <button type="button" class="hero-arrow hero-prev" id="heroPrev" aria-label="เรื่องก่อนหน้า">
+      &#10094;
+    </button>
+    <button type="button" class="hero-arrow hero-next" id="heroNext" aria-label="เรื่องถัดไป">
+      &#10095;
+    </button>
+
+    <div class="container hero-content" id="heroContent">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Main Content with Subtle Backdrop -->
+  <main class="main-wrapper">
+    <div class="page-ambient-bg"></div>
+
+    <!-- Genre Filter Bar -->
+    <section class="container genre-bar-wrap">
+      <div class="hero-dots" id="heroDots"></div>
+      <div class="genre-bar">
+        <div class="genre-list" id="genreList">
+          <!-- Populated by JS -->
+        </div>
+        <button type="button" class="all-stories-btn" id="resetFiltersBtn">เรื่องทั้งหมด</button>
+      </div>
+    </section>
+
+    <!-- Intro / Feature Text Section -->
+    <section class="container intro-section">
+      <h2 class="intro-heading">อ่านตอนใหม่ อัปเดตไว ครบทุกแนว</h2>
+      <p class="intro-text">
+        หากคุณกำลังมองหาเว็บอ่าน Manhwa, นิยาย (Novel) และ Doujin ที่โหลดเร็ว อ่านลื่นไหล ไม่มีโฆษณาบังสายตา —
+        BB-DOUJIN รวมเรื่องฮิตอัปเดตตอนใหม่ทุกวัน รองรับทั้งโหมดอ่านมังงะเลื่อนแนวตั้ง และโหมดอ่านนิยายปรับขนาดตัวอักษรได้ตามใจ
+        ใช้งานสะดวกทั้งบนมือถือและพีซี พร้อมระบบบันทึก Bookmark และประวัติการอ่านอัตโนมัติ
+      </p>
+    </section>
+
+    <!-- Popular / Catalog Section -->
+    <section class="container catalog-section" id="catalogSection">
+      <div class="section-header-bar">
+        <div class="section-title-group">
+          <h2 class="section-title" id="sectionTitle">เรื่องยอดนิยม</h2>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+        <div class="type-tabs" id="typeTabs">
+          <button type="button" class="type-tab active" data-type="all">ทั้งหมด</button>
+          <button type="button" class="type-tab" data-type="Manhwa">Manhwa</button>
+          <button type="button" class="type-tab" data-type="Novel">Novel</button>
+          <button type="button" class="type-tab" data-type="Doujin">Doujin</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <p>ไม่พบเรื่องที่ตรงกับเงื่อนไขการค้นหา</p>
+        <button type="button" class="btn-primary-red" id="emptyResetBtn">แสดงเรื่องทั้งหมด</button>
+      </div>
+    </section>
+
+    <!-- Reading History Section (shown when user has read chapters) -->
+    <section class="container history-section hidden" id="historySection">
+      <div class="section-header-bar">
+        <h2 class="section-title">ประวัติการอ่านล่าสุด</h2>
+        <button type="button" class="clear-history-btn" id="clearHistoryBtn">ล้างประวัติ</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">BB-DOUJIN</span>
+      <span class="footer-copy">เว็บอ่านนิยาย Manhwa &amp; Doujin 2026 • อ่านฟรี โหลดไว ไม่มีโฆษณาบัง</span>
+    </div>
+  </footer>
+
+  <!-- Series Detail Modal -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card detail-modal-card">
+      <button type="button" class="modal-close" id="closeDetailModal" aria-label="ปิดหน้าต่าง">&times;</button>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Reader Modal (Vertical Manhwa/Doujin & Adjustable-font Novel) -->
+  <div class="modal-backdrop hidden" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-shell">
+      <div class="reader-topbar">
+        <div class="reader-topbar-left">
+          <button type="button" class="reader-back-btn" id="closeReaderModal">&#8592; กลับ</button>
+          <div class="reader-title-wrap">
+            <h3 id="readerTitle">กำลังอ่าน</h3>
+            <span id="readerChapterLabel">ตอนที่ 1</span>
+          </div>
+        </div>
+        <div class="reader-controls">
+          <div class="font-controls hidden" id="novelFontControls">
+            <button type="button" class="font-btn" id="fontDecrease">A-</button>
+            <span id="fontSizeDisplay">18px</span>
+            <button type="button" class="font-btn" id="fontIncrease">A+</button>
+          </div>
+          <button type="button" class="reader-nav-btn" id="prevChapterBtn">ตอนก่อนหน้า</button>
+          <button type="button" class="reader-nav-btn primary" id="nextChapterBtn">ตอนถัดไป</button>
+        </div>
+      </div>
+      <div class="reader-content" id="readerContent"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
